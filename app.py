@@ -226,7 +226,7 @@ def extract_clean_response(message):
         r'(CARD_[A-Z_]+)',
         r'([A-Z]+_[A-Z]+_[A-Z_]+)',
         r'([A-Z]+_[A-Z_]+)',
-        r'code["\']?\s*[:=]\s*["\']?([^"\',]+)["\']?',
+        r'code["\'']?\s*[:=]\s*["\'']?([^"\'',]+)["\'']?',
         r'{"code":"([^"]+)"',
         r"'code':'([^']+)'"
     ]
@@ -996,6 +996,7 @@ async def process_card(cc, mes, ano, cvv, site_url, variant_id=None, proxy_str=N
 
     except Exception as e:
         return False, f"Error Processing Card: {str(e)}", gateway, total_price, currency
+
 
 def parse_cc_string(cc_string):
     parts = cc_string.split('|')
